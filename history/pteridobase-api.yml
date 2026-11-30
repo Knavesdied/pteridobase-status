@@ -1,7 +1,7 @@
 url: https://pteridobase.org/api/v1/health
-status: up
+status: degraded
 code: 200
-responseTime: 584
-lastUpdated: 2026-11-30T17:07:47.665Z
+responseTime: 6836
+lastUpdated: 2026-11-30T18:07:42.685Z
 startTime: 2026-09-01T22:17:32.207Z
 generator: Upptime <https://github.com/upptime/upptime>
