@@ -4,19 +4,19 @@
     "url": "https://pteridobase.org/",
     "icon": "https://status.pteridobase.org/site-icon-32x32.png",
     "slug": "pteridobase",
-    "status": "degraded",
+    "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "99.97%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
+    "uptimeDay": "99.72%",
+    "uptimeWeek": "99.96%",
+    "uptimeMonth": "99.99%",
     "uptimeYear": "100.00%",
     "time": 1097,
-    "timeDay": 1022,
-    "timeWeek": 908,
+    "timeDay": 1025,
+    "timeWeek": 909,
     "timeMonth": 909,
     "timeYear": 1097,
     "dailyMinutesDown": {
-      "2026-12-13": 0
+      "2026-12-13": 4
     }
   },
   {
