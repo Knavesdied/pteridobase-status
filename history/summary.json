@@ -6,18 +6,16 @@
     "slug": "pteridobase",
     "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "99.72%",
-    "uptimeWeek": "99.96%",
-    "uptimeMonth": "99.99%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 1097,
-    "timeDay": 1025,
-    "timeWeek": 909,
+    "timeDay": 1019,
+    "timeWeek": 908,
     "timeMonth": 909,
     "timeYear": 1097,
-    "dailyMinutesDown": {
-      "2026-12-13": 4
-    }
+    "dailyMinutesDown": {}
   },
   {
     "name": "Exotic Fern Group",
@@ -31,7 +29,7 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 299,
-    "timeDay": 203,
+    "timeDay": 208,
     "timeWeek": 212,
     "timeMonth": 220,
     "timeYear": 299,
@@ -49,7 +47,7 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 655,
-    "timeDay": 516,
+    "timeDay": 508,
     "timeWeek": 525,
     "timeMonth": 556,
     "timeYear": 655,
