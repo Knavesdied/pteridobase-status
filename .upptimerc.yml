@@ -328,6 +328,21 @@ status-website:
     -->
     <meta name="theme-color" content="#f0f0e7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#33340e" media="(prefers-color-scheme: dark)" />
+    <!--
+      COLOUR SCHEME: LIGHT ONLY (Knavesdied/Pteridobase#1774, as the site did in
+      #1736). Safari 27.3 (14 December 2026) added Adaptive Dark Mode: with the
+      device in dark mode it darkens any bright page that declares no colour
+      scheme of its own, and `theme: light` above is Upptime's stylesheet, not a
+      declaration. Apple's release notes: Safari leaves a page alone "when they
+      specify only a light color scheme". Not the theme-color pair above: those
+      tint the browser's chrome by the device's setting, which stays as it is.
+
+      KEPT IDENTICAL to the site's: this meta is pteridobase_emit_head_meta()'s
+      (theme/pteridobase/inc/head-meta.php), and the `:root` rule in the css
+      below is homepage.css's, which holds where this meta is missing. A designed
+      dark mode on the site (#1737) turns both into `light dark`, here too.
+    -->
+    <meta name="color-scheme" content="light only" />
     <script>
       /* ISO-STYLE UTC EVERYWHERE: "2026-09-01 19:55 UTC".
 
@@ -405,9 +420,23 @@ status-website:
          - Planned maintenance's tag shares the class `open` with an ongoing
            incident; it takes the neutral tone instead of the warning.
          - The incident page prints its title with the monitor's 🛑 or ⚠️ still
-           on it (the lists strip them; this page does not), so it comes off. */
+           on it (the lists strip them; this page does not), so it comes off.
+         - A link to another site opens in a new tab, so the reader keeps this
+           page (#1636, 11 December 2026, the site's rule): GitHub's links on
+           the incident page, which Upptime draws with no setting for it.
+           Pteridobase's own addresses and the Exotic Fern Group's stay in the
+           same tab, as the EFG's do on the site. The footer's Upptime link
+           carries the same attributes in its own markup. */
       (function () {
+        var OWN = /(^|\.)(pteridobase|exoticferngroup)\.org$/;
         function tidy() {
+          var out = document.querySelectorAll('#sapper a[href^="http"]:not([target])');
+          for (var i = 0; i < out.length; i++) {
+            if (!OWN.test(out[i].hostname)) {
+              out[i].target = '_blank';
+              out[i].rel = 'noopener noreferrer external';
+            }
+          }
           var root = document.getElementById('sapper');
           var foot = root && root.querySelector(':scope > .pb-footer');
           if (foot && root.lastElementChild !== foot) root.appendChild(foot);
@@ -499,7 +528,7 @@ status-website:
             <span>&#169; Exotic Fern Group</span>
             <span>A charitable incorporated organisation registered in England &amp; Wales</span>
             <span>Charity no.&#160;1219251</span>
-            <span>Status monitoring by <a href="https://upptime.js.org">Upptime</a> (MIT)</span>
+            <span>Status monitoring by <a href="https://upptime.js.org" target="_blank" rel="noopener noreferrer external">Upptime</a> (MIT)</span>
           </p>
         </div>
         <nav class="pb-footer__nav" aria-label="Footer navigation">
@@ -530,7 +559,9 @@ status-website:
     }
 
     /* Brand tokens (docs/brand/tokens.json), named as in the site's
-       homepage.css. Only colours from this list appear on the page. */
+       homepage.css. Only colours from this list appear on the page, and the
+       badges' key line, which the guide draws from its words' colour at half
+       strength (#1384). */
     :root {
       --efg-verdun-green:   #336600;
       --efg-camouflage:     #33340e;
@@ -577,6 +608,13 @@ status-website:
       --submit-button-border-color: var(--pb-orange);
       --submit-button-background-color: var(--efg-verdun-green);
       --submit-button-color: #ffffff;
+    }
+
+    /* Light only (#1774, as the site's #1736): the same rule as homepage.css,
+       kept identical to it and to the color-scheme meta in customHeadHtml,
+       where the reasons are. Out of the token block above, as on the site. */
+    :root {
+      color-scheme: light only;
     }
 
     /* Upptime ships its own bare <nav> and <footer> as children of #sapper.
@@ -639,6 +677,12 @@ status-website:
       padding: 32px var(--pb-gutter) 48px;
     }
     h1, h2, h3, h4 { font-family: var(--pb-font-sans); font-weight: 700; }
+    /* No word alone on a last line (#1331, 16 November 2026), as the site
+       does it: a heading's lines balanced, prose avoiding a short last line.
+       A best practice, not a hard rule; a browser that knows neither keeps
+       its own breaks. */
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p, li, dd { text-wrap: pretty; }
     /* web-page-title, web-section, a block's 14px heading, web-card-title. */
     main h1 { font-size: 30px; line-height: 1.15; color: var(--efg-verdun-green); margin: 0; }
     main h2 { font-size: 24px; line-height: 1.2; color: var(--efg-verdun-green); }
@@ -793,13 +837,17 @@ status-website:
     }
     #sapper section.live-status .data { font-variant-numeric: tabular-nums; padding: 0 2px; }
 
-    /* The status badge (web-badge): 12px 700, 22px high, a pill with no edge,
-       in the tone that says what the word says. Down is the red-edge tone,
-       the brand's warning, so it is the one badge with an edge. */
+    /* The status badge (web-badge): 12px 700, 22px high, a pill in the tone
+       that says what the word says, with the key line (#1384, 21 November
+       2026): 1px inside its edge in its words' colour at half strength, drawn
+       as an inset shadow as the site's homepage.css does, so it takes no room.
+       Down is the red-edge tone, the brand's warning: its edge is the same
+       inset line at full strength. */
     #sapper section.live-status h4::after {
       display: inline-flex; align-items: center; box-sizing: border-box;
       height: 22px; padding: 0 10px; border-radius: 999px;
       font-family: var(--pb-font-sans); font-size: 12px; font-weight: 700; line-height: 1;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 50%, transparent);
     }
     #sapper section.live-status article.up h4::after {
       content: "Up"; color: var(--pb-status-ok); background: var(--pb-status-ok-wash);
@@ -809,7 +857,7 @@ status-website:
     }
     #sapper section.live-status article.down h4::after {
       content: "Down"; color: var(--pb-status-danger); background: #ffffff;
-      border: 1px solid var(--pb-status-danger);
+      box-shadow: inset 0 0 0 1px var(--pb-status-danger);
     }
 
     /* ---- Notices -----------------------------------------------------------
@@ -866,9 +914,14 @@ status-website:
        monitoring is a year old (September 2027) it shows the same figures as
        "1 year". Upptime hides the radios with display:none, which takes them
        off the keyboard; here they are hidden visually only, and the focus
-       ring is drawn on the label. */
+       ring is drawn on the label.
+       On the narrowest phones (#1527, 6 December 2026), as the site's strip: a
+       part's side padding narrows from 14px at a 360px screen to 6px at 320px,
+       and should the strip still not fit, a part's words wrap and the box grows
+       taller rather than clipping its last part. 32px wherever they fit on one
+       line. A part not chosen takes tint-green-050 under the pointer. */
     #sapper main form.r {
-      display: inline-flex; align-items: stretch; flex-wrap: nowrap; height: 32px; box-sizing: border-box;
+      display: inline-flex; align-items: stretch; flex-wrap: nowrap; min-height: 32px; box-sizing: border-box;
       border: 1px solid var(--efg-corduroy); border-radius: 6px;
     }
     #sapper main form.r > div { display: flex; position: relative; }
@@ -877,10 +930,11 @@ status-website:
       display: block; position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none;
     }
     #sapper main form.r label[for^="data_"] {
-      display: flex; align-items: center; margin: 0; padding: 0 12px;
-      font-family: var(--pb-font-sans); font-size: 14px; font-weight: 700; line-height: 1;
-      color: var(--efg-verdun-green); white-space: nowrap; cursor: pointer;
+      display: flex; align-items: center; margin: 0; padding: 0 clamp(6px, 20vw - 58px, 14px);
+      font-family: var(--pb-font-sans); font-size: 14px; font-weight: 700; line-height: 1.2;
+      color: var(--efg-verdun-green); text-align: center; cursor: pointer;
     }
+    #sapper main form.r input:not(:checked) + label:hover { background: var(--pb-tint-green-050); }
     #sapper main form.r > div + div > label { border-left: 1px solid var(--efg-corduroy); }
     #sapper main form.r > div:first-child > label { border-radius: 5px 0 0 5px; }
     #sapper main form.r > div:nth-last-child(2) > label { border-radius: 0 5px 5px 0; }
@@ -889,12 +943,19 @@ status-website:
 
     /* ---- Links with the set's glyphs -----------------------------------------
        A link that stands alone is 14px sans in Verdun, underlined. Its glyph
-       is 16px in the words' colour and never underlined:
+       is 16px in the words' colour and never underlined, and turns pb-orange
+       while the link is pointed at or focused, as the site's do: only a
+       control glyph, ↗ or », takes the accent (#1628, 11 December 2026):
          "Incident report"  the double chevron after it: it goes into an incident;
-         the GitHub link    the drawn arrow: it opens another site;
+         the GitHub link    the drawn arrow BEFORE it: it opens another site, and
+                            a link that starts a line leads with its arrow
+                            (#1534, 5 December 2026; #1625, 11 December 2026);
          "Back to status"   the double chevron turned, before it: back out.
        The card's own link already uses its ::after to make the whole card
-       clickable, so the chevron there hangs off the link's wrapper instead. */
+       clickable, so the chevron there hangs off the link's wrapper instead.
+       They hold still: the site's icon motion (#1618) is not drawn here
+       (owner, 21 December 2026), since the site's Moving icons switch, which
+       turns it off, cannot reach this page. */
     #sapper main div.f.r a,
     #sapper main .r p a,
     #sapper main > footer a {
@@ -904,30 +965,38 @@ status-website:
     }
     #sapper main div.f.r { align-items: center; gap: 4px; color: var(--efg-verdun-green); }
     #sapper main div.f.r::after,
-    #sapper main .r p a::after,
+    #sapper main .r p a::before,
     #sapper main > footer a::before {
       content: ''; flex: none; width: 16px; height: 16px; background: currentColor;
       -webkit-mask: var(--pb-icon) center / contain no-repeat;
               mask: var(--pb-icon) center / contain no-repeat;
     }
     #sapper main div.f.r::after { --pb-icon: url('/icons/pb-icon-go-into.svg'); }
-    #sapper main .r p a::after { --pb-icon: url('/icons/pb-icon-external-link.svg'); }
+    #sapper main .r p a::before { --pb-icon: url('/icons/pb-icon-external-link.svg'); }
     #sapper main > footer a::before { --pb-icon: url('/icons/pb-icon-go-into.svg'); transform: rotate(180deg); }
+    #sapper main div.f.r:has(a:hover, a:focus-visible)::after,
+    #sapper main .r p a:hover::before, #sapper main .r p a:focus-visible::before,
+    #sapper main > footer a:hover::before, #sapper main > footer a:focus-visible::before { background: var(--pb-orange); }
 
     /* ---- Badges on the history and incident pages ---------------------------
        Upptime's .tag, in the badge's shape and tones: Up and Resolved green,
-       Slow orange, Down and Ongoing the red edge, Planned neutral. */
+       Slow orange, Down and Ongoing the red edge, Planned neutral. Each has
+       the key line (#1384), as the status cards' badges above do. */
     #sapper main .tag {
       display: inline-flex; align-items: center; box-sizing: border-box; vertical-align: middle;
       height: 22px; margin: 0 0 0 8px; padding: 0 10px; border-radius: 999px;
       font-family: var(--pb-font-sans); font-size: 12px; font-weight: 700; line-height: 1;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 50%, transparent);
     }
     #sapper main .tag.up, #sapper main .tag.closed { color: var(--pb-status-ok); background: var(--pb-status-ok-wash) !important; }
     #sapper main .tag.degraded { color: var(--pb-orange-text); background: var(--pb-facet-care-wash) !important; }
     #sapper main .tag.down, #sapper main .tag.open {
-      color: var(--pb-status-danger); background: #ffffff !important; border: 1px solid var(--pb-status-danger);
+      color: var(--pb-status-danger); background: #ffffff !important; box-shadow: inset 0 0 0 1px var(--pb-status-danger);
     }
-    #sapper main .tag.pb-planned { color: var(--efg-camouflage); background: var(--pb-surface-band) !important; border: 0; }
+    #sapper main .tag.pb-planned {
+      color: var(--efg-camouflage); background: var(--pb-surface-band) !important;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 50%, transparent);
+    }
 
     /* ---- History and incident pages ---------------------------------------
        The site's name is the page's title, in Verdun, not underlined. Its
@@ -1040,8 +1109,11 @@ status-website:
       font-family: var(--pb-font-sans); font-size: 14px; line-height: 1.55; color: var(--pb-text-muted-dark);
     }
     .pb-footer__legalrow > span { position: relative; min-width: 0; }
+    /* The dot is silent to a screen reader, as the site's is (#1074): the
+       second `content` gives it empty alternative text, and a browser that
+       cannot read that keeps the first. */
     .pb-footer__legalrow > span + span::before {
-      content: "\00B7"; position: absolute; right: 100%; width: 0.85em;
+      content: "\00B7"; content: "\00B7" / ""; position: absolute; right: 100%; width: 0.85em;
       text-align: center; color: inherit;
     }
     .pb-footer__legalrow a { color: inherit; text-decoration: underline; }
