@@ -4,18 +4,20 @@
     "url": "https://pteridobase.org/",
     "icon": "https://status.pteridobase.org/site-icon-32x32.png",
     "slug": "pteridobase",
-    "status": "up",
+    "status": "degraded",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.97%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 1070,
-    "timeDay": 1033,
-    "timeWeek": 921,
-    "timeMonth": 900,
-    "timeYear": 1070,
-    "dailyMinutesDown": {}
+    "time": 1071,
+    "timeDay": 1188,
+    "timeWeek": 946,
+    "timeMonth": 906,
+    "timeYear": 1071,
+    "dailyMinutesDown": {
+      "2026-12-31": 0
+    }
   },
   {
     "name": "Exotic Fern Group",
